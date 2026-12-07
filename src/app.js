@@ -7,16 +7,27 @@ function enter(practice,key){
   $('controls').hidden=!practice;$('mode').textContent=practice?'PRACTICE WALK':'CAMERA · ESTIMATED ROUTE';
   $('dest').textContent=names[key];$('notice').textContent='';$('message').textContent='';
   $('pointer').hidden=true;
+  $('end').focus();
 }
 function reset(){
+  const wasActive = active;
   active=false;cancelAnimationFrame(frame);action='';session=null;
   $('guide').hidden=true;$('home').hidden=false;$('live').disabled=false;
+  if (wasActive) openPlace(destinations.find(place => place.key === selectedKey));
 }
 function showPose(px,pz,heading){
   const g=guidance(walk,px,pz,heading),ptr=$('pointer');
   ptr.hidden=false;ptr.textContent=g.arrived?'✓':'↑';
   ptr.style.transform='translate(-50%,-50%) rotate('+g.angle+'rad)';
-  $('notice').textContent=g.arrived?'Near destination · '+$('dest').textContent:'';
+  let message = 'Near destination · ' + $('dest').textContent;
+  if (!g.arrived) {
+    const [tx, tz] = walk.route[walk.next];
+    const metres = Math.ceil(Math.hypot(tx - px, tz - pz));
+    const cue = Math.abs(g.angle) < .35 ? 'Ahead' : g.angle > 0 ? 'Turn right' : 'Turn left';
+    message = cue + ' · about ' + metres + ' m to ' +
+      (walk.next === walk.route.length - 1 ? 'destination' : 'next waypoint');
+  }
+  if ($('notice').textContent !== message) $('notice').textContent = message;
   if(g.arrived)$('controls').hidden=true;
 }
 function selection(){return selectedKey}
@@ -26,7 +37,9 @@ function practice(t){
   if(action==='left')yaw-=dt*1.45;
   if(action==='right')yaw+=dt*1.45;
   if(action==='walk'){x+=Math.sin(yaw)*dt;z-=Math.cos(yaw)*dt}
-  const c=$('scene'),ctx=c.getContext('2d'),w=c.width=c.clientWidth,h=c.height=c.clientHeight;
+  const c = $('scene'), w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const ctx = c.getContext('2d');
   ctx.fillStyle='#292c32';ctx.fillRect(0,0,w,h/2);
   ctx.fillStyle='#17191d';ctx.fillRect(0,h/2,w,h/2);
   // Project a world-fixed floor grid into the simulated camera view.
@@ -36,7 +49,8 @@ function practice(t){
     return [w/2+(dx*Math.cos(yaw)+dz*Math.sin(yaw))*w*.7/depth,h/2+1.4*w*.7/depth];
   }
   ctx.strokeStyle='#454950';ctx.lineWidth=1;ctx.beginPath();
-  for(let i=-12;i<=12;i++)for(let j=-12;j<=12;j++){
+  const gridX = Math.floor(x), gridZ = Math.floor(z);
+  for(let i=gridX-12;i<=gridX+12;i++)for(let j=gridZ-12;j<=gridZ+12;j++){
     const a=project(i,j);if(!a)continue;
     for(const b of [project(i+1,j),project(i,j+1)])if(b){ctx.moveTo(...a);ctx.lineTo(...b)}
   }

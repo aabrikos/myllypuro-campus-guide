@@ -67,3 +67,72 @@ header{font-size:18px;border-bottom-color:var(--line);padding-bottom:15px}
 dialog{padding:22px;border-radius:20px}#title{font-size:30px;letter-spacing:-.05em;line-height:1.12;margin:8px 0}#close{width:44px;height:44px;min-height:44px;padding:0;font:26px/1 sans-serif;border-radius:50%}#quality,#setup{font-size:14px}#zoom{min-height:44px;font-size:14px}.actions{margin-top:16px}
 @media(min-width:760px){.floorhead{margin:30px 0 24px}.atlas img{width:110%;left:-4%}.room{min-height:52px}}
 .origin-card{margin:0 0 12px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.origin-card summary{display:flex;justify-content:space-between;align-items:center;list-style:none}.origin-card summary::-webkit-details-marker{display:none}.origin-card small,.origin-card strong{display:block}.origin-card strong{color:var(--text);font-size:15px}.origin-card small{font-size:12px}.origin-link{color:var(--accent);text-decoration:underline}.origin-card svg{display:block;width:100%;border-radius:10px;background:white}
+
+/* The directory uses the paper and blue ink of the architectural drawing. */
+body {
+  color-scheme: light;
+  background: #f6f5ef;
+  --bg: #f6f5ef;
+  --surface: #fffef9;
+  --text: #152c39;
+  --muted: #4b6069;
+  --line: #c4cfce;
+  --accent: #14568c;
+}
+main { max-width: 1240px; padding: 22px clamp(16px, 4vw, 56px) 48px; }
+header { padding-bottom: 18px; font-size: 21px; letter-spacing: -.045em; }
+.brandmark { border-radius: 6px; color: white; }
+.workspace { display: grid; gap: clamp(24px, 4vw, 58px); margin-top: clamp(24px, 5vw, 66px); }
+.workspace > * { min-width: 0; }
+.finder h1 { margin: 12px 0 24px; font-size: clamp(46px, 5.2vw, 78px); line-height: .96; letter-spacing: -.065em; }
+#search { border: 1.5px solid #718690; border-radius: 6px; height: 50px; }
+.directory-title { font-size: 17px; }
+#places { border-radius: 6px; }
+.room { background: var(--surface); border-color: var(--line); padding: 12px 14px; }
+.room:hover, #more:hover { background: #e4edf1; }
+.room span small { display: block; font-weight: 400; }
+#more, .origin-card { border-radius: 6px; }
+.map-panel { overflow: hidden; background: #18476a; color: white; border-radius: 8px; }
+.panel-heading { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 20px; }
+.panel-heading h2 { font-size: 19px; margin: 0; }
+.panel-heading span, .plan-link span { font-size: 13px; }
+.plan-link { display: block; color: inherit; text-align: right; }
+.plan-link svg { display: block; width: 100%; background: white; }
+.plan-link span { display: inline-block; padding: 12px 20px; }
+.plan-link:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+.origin-card { margin: 12px 0; padding: 14px 16px; }
+#live { color: white; }
+#guide { color: white; --surface: #233039; --text: white; --muted: #d7deda; --accent: #c5f67d; }
+@media (min-width: 820px) {
+  .workspace { grid-template-columns: minmax(320px, .82fr) minmax(0, 1.18fr); align-items: start; }
+  aside { position: sticky; top: 20px; }
+}
+.atlas-map { position: relative; background: white; }
+.atlas-map svg { display: block; width: 100%; }
+.landmark {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  border: 2px solid white;
+  border-radius: 6px;
+  min-height: 32px;
+  padding: 5px 8px;
+  background: #18476a;
+  color: white;
+  font-size: clamp(11px, 1.1vw, 14px);
+  box-shadow: 0 2px 6px #15334740;
+}
+.landmark::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 5px);
+  bottom: -7px;
+  border: 5px solid transparent;
+  border-bottom: 0;
+  border-top: 6px solid #18476a;
+}
+.landmark:active { transform: translate(-50%, -100%); }
+#directions { border-block: 1px solid var(--line); padding: 12px 0; }
+#directions summary { color: var(--accent); font-weight: 650; }
+#legs { padding-left: 1.8rem; }
+#legs li { padding: .3rem 0 .3rem .25rem; }
+#notice { width: max-content; max-width: calc(100% - 32px); }
